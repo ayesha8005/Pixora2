@@ -1,0 +1,202 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+ 
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+ 
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+ 
+    --primary: 222.1 83.2% 9.8%;
+    --primary-foreground: 210 40% 98%;
+ 
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+ 
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+ 
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+ 
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+ 
+    --ring: 222.1 83.2% 9.8%;
+ 
+    --radius: 0.5rem;
+
+    --sidebar-background: 240 4.9% 96.1%;
+    --sidebar-foreground: 222.2 47.4% 11.2%;
+    --sidebar-primary: 222.1 83.2% 9.8%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 210 40% 96.1%;
+    --sidebar-accent-foreground: 222.2 47.4% 11.2%;
+    --sidebar-border: 214.3 31.8% 91.4%;
+    --sidebar-ring: 222.1 83.2% 9.8%;
+  }
+ 
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+ 
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+ 
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+ 
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+ 
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+ 
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+ 
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+ 
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+ 
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+ 
+    --ring: 212.7 26.8% 83.9%;
+
+    --sidebar-background: 210 4.9% 16.1%;
+    --sidebar-foreground: 250 47.4% 89.2%;
+    --sidebar-primary: 250.1 83.2% 98%;
+    --sidebar-primary-foreground: 250 40% 11.2%;
+    --sidebar-accent: 250 40% 96.1%;
+    --sidebar-accent-foreground: 250.2 47.4% 11.2%;
+    --sidebar-border: 250.3 31.8% 91.4%;
+    --sidebar-ring: 250.1 83.2% 9.8%;
+  }
+}
+
+/* animation keyframes */
+.animate-pulse-scale {
+  animation: pulse-scale 1s ease-in-out infinite;
+}
+
+@keyframes pulse-scale {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.8s ease-out;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-slide-up {
+  animation: slide-up 1.2s ease-out;
+}
+
+@keyframes slide-up {
+  from { transform: translateY(50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.animate-flash {
+  animation: flash 0.5s ease-out;
+}
+
+@keyframes flash {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 0.2; }
+}
+
+.animate-print-out {
+  animation: print-out 2.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes print-out {
+  0% { transform: translateY(-100%); height: 0%; opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(0); height: 100%; opacity: 1; }
+}
+
+/* Live filter styles */
+.filter-none {
+  filter: none;
+}
+
+.filter-warm {
+  filter: sepia(0.3) saturate(1.5) hue-rotate(-15deg);
+}
+
+.filter-cool {
+  filter: saturate(1.5) hue-rotate(15deg) brightness(1.1);
+}
+
+.filter-vintage {
+  filter: sepia(0.4) contrast(1.2) saturate(0.8);
+}
+
+.filter-noir {
+  filter: grayscale(1) contrast(1.2) brightness(0.9);
+}
+
+.filter-dreamy {
+  filter: contrast(0.9) brightness(1.1) saturate(1.3) blur(0.5px);
+}
+
+.filter-summer {
+  filter: brightness(1.2) saturate(1.4) hue-rotate(5deg);
+}
+
+.filter-winter {
+  filter: brightness(1.1) saturate(0.8) hue-rotate(-10deg) contrast(1.1);
+}
+
+/* sticker related styles */
+.sticker-wrapper {
+  position: absolute;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+  user-select: none;
+}
+
+.sticker-wrapper:hover {
+  z-index: 100 !important;
+  box-shadow: 0 0 8px rgba(0,0,0,0.2);
+}
+
+.sticker-wrapper img {
+  pointer-events: none;
+}
+
+.sticker-handle {
+  cursor: move;
+  user-select: none;
+}
+
+/* caption styles in photo strip */
+.caption-container {
+  padding: 12px 10px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  background-color: transparent;
+  text-align: center;
+  width: 100%;
+  overflow-wrap: break-word;
+}
